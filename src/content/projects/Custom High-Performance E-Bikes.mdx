@@ -523,34 +523,29 @@ The AD620 modules let me adjust the gain and offset on each channel for the VESC
 
 I opened the motor and 3D-scanned the stator and the chainring-side cover. I used the scans to design two concentric mounts. The ring-shaped encoder board sits on the stationary side around the axle, and the magnetic ring rotates with the side cover.
 
+I printed both mounts in PA12-GF (glass-fibre-reinforced nylon) with removable ABS supports to preserve the accuracy of the mating surfaces. I bonded the mounts in place with Sikaflex-252, a flexible polyurethane adhesive developed for bonding vehicle assemblies exposed to vibration and dynamic loads.
+
 <ModelViewer
   src="/assets/models/HubmotorEncoder.glb"
   alt="3D CAD model of the RLS Orbis encoder, magnetic ring and hub motor mounting parts"
   height="500px"
 />
 
-<Figure
-  path="/assets/img/EBIKE/EBIKE-encoder-orbis-and-magnetic-ring.jpg"
-  alt="Green ring-shaped RLS Orbis circuit board next to a separate magnetic ring"
-  caption="The RLS Orbis encoder board and its magnetic ring before installation."
-  width={3522}
-  height={2066}
-/>
-
-<ModelViewer
-  src="/assets/models/Stator3Dscan.glb"
-  alt="3D scan of the MXUS 3K Turbo hub motor stator"
-  height="500px"
-  shadowIntensity={2}
-  shadowSoftness={0}
-  exposure={0.5}
-  environmentImage="legacy"
-  toneMapping="neutral"
-  transparentMaterial={10}
-  transparentAlpha={0.4}
-/>
-
-<div class="my-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
+<div class="my-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+  <figure class="m-0">
+    <div class="relative aspect-[2252/4000] overflow-hidden rounded [container-type:inline-size]">
+      <img
+        src={withBase('/assets/img/EBIKE/EBIKE-encoder-orbis-and-magnetic-ring.jpg')}
+        alt="Green ring-shaped RLS Orbis circuit board above its separate magnetic ring"
+        class="no-zoom absolute top-1/2 left-1/2 h-auto max-w-none -translate-x-1/2 -translate-y-1/2 rotate-90"
+        style="width: calc(3522 / 2066 * 100cqw);"
+        loading="lazy"
+        width={3522}
+        height={2066}
+      />
+    </div>
+    <figcaption class="caption">The RLS Orbis encoder board and its magnetic ring before installation.</figcaption>
+  </figure>
   <Figure
     path="/assets/img/EBIKE/EBIKE-encoder-stator-before-retrofit.jpg"
     alt="Open hub motor showing the axle, copper windings and original Hall sensor board"
@@ -580,7 +575,9 @@ The differential SinCos version of the RLS Orbis gave clean signals with the dua
 
 I switched to the differential ABI version of the RLS Orbis, rated at 4,096 counts per revolution. The three differential pairs use all six wires of the spare Hall sensor cable. The primary Hall wiring provides power and ground and still carries the motor-temperature signal. At the controller end, a small through-hole board I designed converts the differential signals into the single-ended signals the VESC expects. I tested receiver boards with the AM26LS32 and SN75175 and kept about a metre of cable in the bench setup to approximate the run on the bike.
 
-<div class="my-6 grid grid-cols-2 gap-4">
+On the bench, the Makerbase 75200 initially lost track of the encoder at around 2,500 electrical rpm. I traced this to the filtering on its Hall inputs. After removing the filter capacitors from the 75200, the bench setup tracked up to about 29,000 electrical rpm with field weakening.
+
+<div class="my-6 grid grid-cols-3 gap-3 sm:gap-4">
   <Figure
     path="/assets/img/EBIKE/EBIKE-encoder-abi-bench-test.jpg"
     alt="Encoder on a bench fixture wired through a purple receiver board to a Makerbase 75200"
@@ -595,11 +592,6 @@ I switched to the differential ABI version of the RLS Orbis, rated at 4,096 coun
     width={2252}
     height={4000}
   />
-</div>
-
-On the bench, the Makerbase 75200 initially lost track of the encoder at around 2,500 electrical rpm. I traced this to the filtering on its Hall inputs. After removing the filter capacitors from the 75200, the bench setup tracked up to about 29,000 electrical rpm with field weakening.
-
-<div class="mx-auto my-6 max-w-xs">
   <Figure
     path="/assets/img/EBIKE/EBIKE-encoder-vesc-hall-input-filters.jpg"
     alt="Close-up of the Makerbase 75200 with three Hall input filter capacitors circled"
@@ -617,4 +609,4 @@ On the bike, the MXUS 3K Turbo is driven by an **MKSESC 84200HP**. I wanted to v
 
 The encoder kept tracking, and the motor pulled away and kept accelerating against the brake. The Galfer e-bike pads on the 225 mm Hope rotor started smoking.
 
-In a separate test on the bike, the finished ABI setup ran cleanly up to about **1,000 mechanical rpm**. The first rides were trouble-free. The throttle felt noticeably snappier, and I could feel the extra torque at both low and medium speeds. Rolling back on the throttle when I was already moving gave me a much stronger pull.
+The ABI encoder tracks cleanly up to **6,000 rpm**, well above the speed the hub motor reaches on the bike. The first rides were trouble-free. The throttle felt noticeably snappier, and I could feel the extra torque at both low and medium speeds. Rolling back on the throttle when I was already moving gave me a much stronger pull.
