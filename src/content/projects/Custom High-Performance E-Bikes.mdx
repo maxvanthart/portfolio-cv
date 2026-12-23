@@ -9,6 +9,7 @@ date: 2022 - Present
 
 import ExternalProjectCard from '@components/ExternalProjectCard.astro';
 import ExternalProjectCardGrid from '@components/ExternalProjectCardGrid.astro';
+import Figure from '@components/Figure.astro';
 import ModelViewer from '@components/ModelViewer.astro';
 import PdfDownload from '@components/PdfDownload.astro';
 import { withBase } from '@utils/base';
@@ -500,50 +501,45 @@ After a considerable amount of design work, I found a configuration in which all
 
 ### Direct-drive hub motor encoder integration
 
-To eliminate the remaining problems during the transition from sensored to sensorless FOC at high motor current, I decided to integrate an encoder directly into the hub motor.
+The original Hall sensors on my MXUS 3K Turbo worked well most of the time, but the transition to sensorless field-oriented control could be rough under high motor current. I wanted finer rotor-position feedback at low speed and a smoother launch. The retrofit had to fit around the axle inside the hub and reuse the spare six-wire Hall sensor cable, which runs alongside the motor phase wires.
 
-I added an RMCore controller to the VESC system.
-The RMCore provides multiple analogue inputs, which I used for the throttle, brake switches, power switch, and other controls.
-I wrote scripts for both the RMCore and the VESC so that the two controllers could communicate over CAN.
-This allowed the VESC to receive the control inputs from the RMCore instead of using its own analogue input pins.
-As a result, the analogue inputs on the VESC became available for an encoder.
+#### Bench testing PWM and SinCos
 
-The hub motor already had an additional six-core Hall sensor cable.
-I wanted to reuse these conductors for the encoder.
-This significantly limited the available encoder options.
-The encoder needed to be a compact ring-shaped design that could physically fit inside the direct-drive hub motor.
-RLS was one of the few manufacturers offering an encoder suitable for this application.
+I considered BiSS-C, PWM and ABI before testing an AS5047P encoder on a spare 6384 BLDC motor. Both PWM and ABI produced a click once per revolution at around 400 mechanical rpm on that setup. I could not isolate the cause, so I moved on to analogue SinCos with an RLS RMB29.
 
-I initially purchased a conventional SinCos encoder from RLS.
-Its output signals had to be adapted to the 3.3 V analogue input range of the VESC.
-I used an AD620 instrumentation amplifier module for each signal channel.
-Before modifying the actual hub motor, I created a bench setup using another BLDC motor and VESC that I already had available.
-This allowed me to verify whether the encoder provided better low-speed position feedback than the original Hall sensors.
-The experiment was successful.
+I had already written scripts to send the throttle, brake and other control inputs from the RMCore to the VESC over CAN. On the bench I also verified that I could detach and override the throttle app's ADC inputs in software while using the physical inputs for the SinCos encoder. The RMB29 ran well up to about 1,000 mechanical rpm with a simple voltage divider. In a later test with two AD620 instrumentation amplifier modules and newer VESC firmware, it reached about 1,500 mechanical rpm using encoder feedback alone.
 
-I then opened the hub motor and 3D scanned both the stator and the side plate.
-Using these scans, I checked whether an RLS Orbis encoder would physically fit inside the available space and designed the required mounting components.
-I ultimately selected the differential SinCos version of the RLS Orbis.
-The differential interface used exactly six conductors, matching the existing Hall sensor wiring.
-A differential signal was particularly useful because the encoder wiring runs through the same main cable as the high-current motor phase wires.
-Differential signalling therefore provides improved noise rejection in this electrically noisy environment.
-However, the VESC cannot directly read differential SinCos signals.
-Each channel therefore had to be converted from differential to single-ended using an AD620 instrumentation amplifier.
+The AD620 modules let me adjust the gain and offset on each channel for the VESC's 3.3 V analogue inputs. I calibrated them to about 2.8 V peak-to-peak, centred around 1.65 V. Vibration shifted the potentiometer settings enough to affect the calibration, so I recorded the resistance values and replaced the potentiometers with fixed resistors.
 
-The AD620 modules required calibration.
-I created another breadboard test setup using a spare VESC and adjusted the modules to produce approximately 2.8 V peak-to-peak signals centred around 1.65 V, matching the VESC's 3.3 V analogue input range.
-Once the correct potentiometer values had been determined, I recorded their resistance values.
-I then desoldered the potentiometers and replaced them with fixed resistors so that vibration or accidental adjustment could not change the calibration.
-The calibrated AD620 modules were mounted onto another 3D-printed PCB that acted as an interface between the encoder electronics and the VESC.
+<Figure
+  path="/assets/img/EBIKE/EBIKE-encoder-sincos-position-noise.png"
+  alt="VESC Tool plot of stationary rotor-position samples fluctuating around 171 degrees"
+  caption="The noisiest stationary rotor position I found during the RMB29 and AD620 bench tests."
+  width={1774}
+  height={1385}
+/>
 
-The RLS Orbis encoder was connected through the existing Hall sensor wiring and mounted directly inside the hub motor.
-The result is full closed-loop torque control from standstill, providing up to approximately 280 Nm, while the transition to sensorless control at higher speed is now extremely smooth.
-As far as I am aware, I may be one of the first people to integrate this type of high-resolution encoder into a direct-drive E-bike hub motor specifically for closed-loop VESC control.
+#### Fitting the encoder inside the hub
 
+I opened the motor and 3D-scanned the stator and the chainring-side cover. I used the scans to design two concentric mounts. The ring-shaped encoder board sits on the stationary side around the axle, and the magnetic ring rotates with the side cover.
+
+<ModelViewer
+  src="/assets/models/HubmotorEncoder.glb"
+  alt="3D CAD model of the RLS Orbis encoder, magnetic ring and hub motor mounting parts"
+  height="500px"
+/>
+
+<Figure
+  path="/assets/img/EBIKE/EBIKE-encoder-orbis-and-magnetic-ring.jpg"
+  alt="Green ring-shaped RLS Orbis circuit board next to a separate magnetic ring"
+  caption="The RLS Orbis encoder board and its magnetic ring before installation."
+  width={3522}
+  height={2066}
+/>
 
 <ModelViewer
   src="/assets/models/Stator3Dscan.glb"
-  alt="PijpMaster robot"
+  alt="3D scan of the MXUS 3K Turbo hub motor stator"
   height="500px"
   shadowIntensity={2}
   shadowSoftness={0}
@@ -553,3 +549,72 @@ As far as I am aware, I may be one of the first people to integrate this type of
   transparentMaterial={10}
   transparentAlpha={0.4}
 />
+
+<div class="my-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
+  <Figure
+    path="/assets/img/EBIKE/EBIKE-encoder-stator-before-retrofit.jpg"
+    alt="Open hub motor showing the axle, copper windings and original Hall sensor board"
+    caption="The stator before the retrofit, with the original Hall sensor board at the right."
+    width={2252}
+    height={4000}
+  />
+  <Figure
+    path="/assets/img/EBIKE/EBIKE-encoder-mounted-on-stator.jpg"
+    alt="Green ring-shaped encoder board fastened around the hub motor axle"
+    caption="The SinCos Orbis mounted around the axle on the stationary side."
+    width={2252}
+    height={4000}
+  />
+  <Figure
+    path="/assets/img/EBIKE/EBIKE-encoder-magnet-holder-side-cover.jpg"
+    alt="Inside of the aluminium side cover with a black concentric magnet holder around the bearing"
+    caption="The magnet holder on the chainring-side cover."
+    width={2252}
+    height={4000}
+  />
+</div>
+
+The differential SinCos version of the RLS Orbis gave clean signals with the dual-AD620 interface at low motor current. When I loaded the motor, the ADC readings on my VESC controllers shifted enough to throw off the angle calibration. This showed up under load even though the unloaded waveforms looked clean.
+
+#### Switching to differential ABI
+
+I switched to the differential ABI version of the RLS Orbis, rated at 4,096 counts per revolution. The three differential pairs use all six wires of the spare Hall sensor cable. The primary Hall wiring provides power and ground and still carries the motor-temperature signal. At the controller end, a small through-hole board I designed converts the differential signals into the single-ended signals the VESC expects. I tested receiver boards with the AM26LS32 and SN75175 and kept about a metre of cable in the bench setup to approximate the run on the bike.
+
+<div class="my-6 grid grid-cols-2 gap-4">
+  <Figure
+    path="/assets/img/EBIKE/EBIKE-encoder-abi-bench-test.jpg"
+    alt="Encoder on a bench fixture wired through a purple receiver board to a Makerbase 75200"
+    caption="The ABI bench setup with the long encoder cable and the Makerbase 75200 test controller."
+    width={2252}
+    height={4000}
+  />
+  <Figure
+    path="/assets/img/EBIKE/EBIKE-encoder-abi-receiver-boards.jpg"
+    alt="Purple and white through-hole receiver boards with resistors and JST connectors"
+    caption="The two receiver boards, populated with an AM26LS32 and an SN75175N."
+    width={2252}
+    height={4000}
+  />
+</div>
+
+On the bench, the Makerbase 75200 initially lost track of the encoder at around 2,500 electrical rpm. I traced this to the filtering on its Hall inputs. After removing the filter capacitors from the 75200, the bench setup tracked up to about 29,000 electrical rpm with field weakening.
+
+<div class="mx-auto my-6 max-w-xs">
+  <Figure
+    path="/assets/img/EBIKE/EBIKE-encoder-vesc-hall-input-filters.jpg"
+    alt="Close-up of the Makerbase 75200 with three Hall input filter capacitors circled"
+    caption="The Hall input filter capacitors I identified on the Makerbase 75200."
+    width={2252}
+    height={4000}
+  />
+</div>
+
+#### Testing on the bike
+
+The MXUS 3K Turbo finally launches the way I wanted. It pulls hard and smoothly from the first turn of the wheel, and it does it almost silently. The difference is clearest in the first few metres. With the encoder, the front wheel comes up much more readily than it did with the Hall sensors or sensorless startup.
+
+On the bike, the MXUS 3K Turbo is driven by an **MKSESC 84200HP**. I wanted to validate the encoder signal under the worst electrical conditions I could produce on the bike. The encoder wires run alongside the motor phase wires inside the same cable, so high phase current was my test for electrical interference. I loaded the motor from **0 rpm** with the rear Magura MT5, pushed the phase current to **220 A** and checked whether the encoder would lose track.
+
+The encoder kept tracking, and the motor pulled away and kept accelerating against the brake. The Galfer e-bike pads on the 225 mm Hope rotor started smoking.
+
+In a separate test on the bike, the finished ABI setup ran cleanly up to about **1,000 mechanical rpm**. The first rides were trouble-free. The throttle felt noticeably snappier, and I could feel the extra torque at both low and medium speeds. Rolling back on the throttle when I was already moving gave me a much stronger pull.
