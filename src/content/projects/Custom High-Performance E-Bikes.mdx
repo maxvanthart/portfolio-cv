@@ -603,10 +603,8 @@ On the bench, the Makerbase 75200 initially lost track of the encoder at around 
 
 #### Testing on the bike
 
-The MXUS 3K Turbo finally launches the way I wanted. It pulls hard and smoothly from the first turn of the wheel, and it does it almost silently. The difference is clearest in the first few metres. With the encoder, the front wheel comes up much more readily than it did with the Hall sensors or sensorless startup.
+The MXUS 3K Turbo finally launches the way I wanted. The throttle feels sharper, and the motor pulls hard and smoothly from the first turn of the wheel, almost silently. The front wheel comes up much more readily than it did with the Hall sensors or sensorless startup.
 
-On the bike, the MXUS 3K Turbo is driven by an **MKSESC 84200HP**. I wanted to validate the encoder signal under the worst electrical conditions I could produce on the bike. The encoder wires run alongside the motor phase wires inside the same cable, so high phase current was my test for electrical interference. I loaded the motor from **0 rpm** with the rear Magura MT5, pushed the phase current to **220 A** and checked whether the encoder would lose track.
+The encoder and motor phase wires share the same cable, so I wanted to see whether electrical interference at high phase current would cause the encoder to lose track. With the bike's **MKSESC 84200HP**, I loaded the motor from **0 rpm** by holding the rear brake and pushed the phase current to **220 A**. The encoder kept tracking the rotor as the motor pulled away and accelerated against the brake. The heavy-duty brake pads started smoking.
 
-The encoder kept tracking, and the motor pulled away and kept accelerating against the brake. The Galfer e-bike pads on the 225 mm Hope rotor started smoking.
-
-The ABI encoder tracks cleanly up to **6,000 rpm**, well above the speed the hub motor reaches on the bike. The first rides were trouble-free. The throttle felt noticeably snappier, and I could feel the extra torque at both low and medium speeds. Rolling back on the throttle when I was already moving gave me a much stronger pull.
+The encoder gives the controller the rotor position feedback it needs to deliver high torque from standstill. I estimate the peak starting torque at **over 250 Nm**. In separate testing, I verified that the ABI encoder tracks cleanly up to **6,000 rpm**, well above the speed the hub motor reaches on the bike.
