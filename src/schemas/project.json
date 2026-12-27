@@ -10,6 +10,7 @@
       "description": "Short description shown on card and detail page"
     },
     "img": { "type": "string", "description": "Thumbnail image path (in public/)" },
+    "card_video": { "type": "string", "description": "Optional video preview path for the project card (in public/)" },
     "img_alt": { "type": "string", "description": "Alt text for the image" },
     "url": { "type": "string", "format": "uri", "description": "External project URL" },
     "github": { "type": "string", "description": "GitHub repo in format owner/repo" },

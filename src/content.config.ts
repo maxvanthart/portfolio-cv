@@ -87,6 +87,9 @@ const projects = defineCollection({
     /** Thumbnail image path. */
     img: z.string().optional(),
 
+    /** Optional video preview for the project card. */
+    card_video: z.string().optional(),
+
     /** Alt text for image. */
     img_alt: z.string().optional(),
 

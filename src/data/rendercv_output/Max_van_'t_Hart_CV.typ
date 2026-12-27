@@ -91,7 +91,6 @@
 #connections(
   [#connection-with-icon("location-dot")[Maarssen, Utrecht, Netherlands]],
   [#link("mailto:maxvanthart@gmail.com", icon: false, if-underline: false, if-color: false)[#connection-with-icon("envelope")[maxvanthart\@gmail.com]]],
-  [#link("tel:+31-6-83915226", icon: false, if-underline: false, if-color: false)[#connection-with-icon("phone")[06 83915226]]],
 )
 
 

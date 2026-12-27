@@ -65,8 +65,7 @@ export const site = {
     moreInfo: `<p>Technical University of Delft</p>
   <p>Mechanical Engineering</p>
   <p>Maarssen, Utrecht, Netherlands</p>
-  <p>maxvanthart@gmail.com</p>
-  <p>+31 6 83915226</p>`,
+  <p>maxvanthart@gmail.com</p>`,
   },
 
   // ─── Social links ──────────────────────────────────────────────────────────

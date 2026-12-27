@@ -1,0 +1,80 @@
+---
+import { withBase } from '@utils/base';
+
+interface Props {
+  src: string;
+  poster: string;
+  label: string;
+  soundToggle?: boolean;
+}
+
+const { src, poster, label, soundToggle = false } = Astro.props;
+---
+
+<div class="relative my-6" data-looping-video>
+  <video
+    class="block w-full rounded"
+    autoplay
+    muted
+    loop
+    playsinline
+    poster={withBase(poster)}
+    aria-label={label}
+  >
+    <source src={withBase(src)} type="video/mp4" />
+    Your browser does not support embedded video.
+  </video>
+  {
+    soundToggle && (
+      <button
+        type="button"
+        data-video-sound
+        disabled
+        class="absolute right-3 bottom-3 cursor-pointer rounded bg-black/80 px-3 py-2 text-sm text-white"
+      >
+        Unmute trailer
+      </button>
+    )
+  }
+</div>
+
+<script>
+  const initialized = new WeakSet<HTMLVideoElement>();
+  const visibility = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!(target instanceof HTMLVideoElement)) continue;
+      if (isIntersecting) {
+        void target.play().catch(() => {});
+      } else {
+        target.pause();
+      }
+    }
+  });
+
+  function initializeVideos() {
+    document.querySelectorAll('[data-looping-video]').forEach((player) => {
+      const video = player.querySelector('video');
+      if (!video) return;
+      visibility.observe(video);
+      if (initialized.has(video)) return;
+      initialized.add(video);
+
+      // Astro swaps in new video elements, so set the live mute state explicitly.
+      video.muted = true;
+
+      const button = player.querySelector<HTMLButtonElement>('[data-video-sound]');
+      if (!button) return;
+
+      button.onclick = () => {
+        video.muted = !video.muted;
+        button.textContent = video.muted ? 'Unmute trailer' : 'Mute trailer';
+        if (!video.muted) void video.play().catch(() => {});
+      };
+      button.disabled = false;
+    });
+  }
+
+  initializeVideos();
+  document.addEventListener('astro:before-swap', () => visibility.disconnect());
+  document.addEventListener('astro:page-load', initializeVideos);
+</script>

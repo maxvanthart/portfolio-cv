@@ -1,9 +1,10 @@
 ---
 title: Custom Lightweight Gaming Mice
-description: An ongoing journey with modifying top-tier gaming mice to reduce their weight drasticly. These designs are being sold online on my Cults3D profile for others to 3D-print and enjoy.
+description: MINIMUM MODZ is my brand for lightweight gaming mouse conversions. Printable designs are available now, with physical mod kits and a dedicated website in development.
 importance: 2
 category: Favorites
-img: /assets/img/CUSTOMGAMINGMICE/RVV4P_side.png
+img: /assets/img/CUSTOMGAMINGMICE/minimum-modz/ulx-medium-render.webp
+card_video: /assets/videos/CUSTOMGAMINGMICE/ulx-medium-preview.mp4
 img_fit: cover
 img_padding: 0rem
 date: '2024 - Present'
@@ -11,8 +12,8 @@ date: '2024 - Present'
 
 import ExternalProjectCard from '@components/ExternalProjectCard.astro';
 import ExternalProjectCardGrid from '@components/ExternalProjectCardGrid.astro';
-import ModelViewer from '@components/ModelViewer.astro';
-import PdfDownload from '@components/PdfDownload.astro';
+import Figure from '@components/Figure.astro';
+import LoopingVideo from '@components/LoopingVideo.astro';
 import { withBase } from '@utils/base';
 
 ## Project Description
@@ -29,7 +30,7 @@ The project has since grown from a personal modification into a small collection
 
 ---
 
-## Design Evolution
+## Earlier Designs
 
 ### Viper V2 Pro — ULX Lion
 The first complete conversion was designed around the internals of the Razer Viper V2 Pro and the external shape of the Finalmouse ULX Lion.
@@ -68,41 +69,6 @@ A later revision changed the internal architecture to a separate structural fram
 
 <div class="caption">
   Renders from the Viper V2 Pro — ULX Lion product page.
-</div>
-
-### Viper V3 Pro — ULX Lion
-For the next generation, I redesigned the concept around the Viper V3 Pro.
-Rather than adapting the previous architecture, the housing was redesigned to integrate the required structure into a **single printed shell**, 
-reducing the assembled weight to approximately **36 grams** compared to the stock weight of **54 grams**.
-
-<div style="display: flex; gap: 1rem; align-items: stretch; justify-content: center;">
-  <div style="flex: 1; text-align: center;">
-    <img
-      src={withBase('/assets/img/CUSTOMGAMINGMICE/RVV3PL_side.png')}
-      alt="Razer Viper V3 Pro side view"
-      style="width: 100%; height: 220px; object-fit: cover; border-radius: 6px;"
-    />
-  </div>
-
-  <div style="flex: 1; text-align: center;">
-    <img
-      src={withBase('/assets/img/CUSTOMGAMINGMICE/RVV3PL_exploded.png')}
-      alt="Razer Viper V3 Pro exploded view"
-      style="width: 100%; height: 220px; object-fit: cover; border-radius: 6px;"
-    />
-  </div>
-
-  <div style="flex: 1; text-align: center;">
-    <img
-      src={withBase('/assets/img/CUSTOMGAMINGMICE/RVV3PL_irl.jpg')}
-      alt="Razer Viper V3 Pro printed mouse"
-      style="width: 100%; height: 220px; object-fit: cover; border-radius: 6px;"
-    />
-  </div>
-</div>
-
-<div class="caption">
-  Renders and prototype of the Viper V3 Pro — ULX Lion conversion.
 </div>
 
 ### Viper V3 Pro — ULX Tiger
@@ -146,8 +112,8 @@ Grip templates were also developed so that universal grip tape could be cut accu
 </div>
 
 ### Viper V4 Pro — ULX Tiger
-The latest design adapts the developed architecture to the Razer Viper V4 Pro.
-At **34 grams fully assembled**, it is currently the lightest mouse in the series while still retaining the complete stock electronics and still being printed out of standard PLA+.
+This design adapted the existing architecture to the Razer Viper V4 Pro.
+It weighs **34 grams fully assembled** with the complete stock electronics and a shell printed in standard PLA+.
 The weight could be further reduced to **30.7 grams** by printing it out of nylon using SLS or MJF technology.
 By this stage, many features developed throughout the earlier projects had become part of a reusable design approach, including:
 
@@ -212,44 +178,6 @@ The project developed from a single personal mouse modification into a small fam
 The designs are now sold online and are being printed and assembled by other users, which provided an additional validation of their manufacturability and usability outside my own setup.
 The project became a long-term exercise in **surface modelling, reverse engineering, lightweight structural design, tolerance management, design for additive manufacturing and technical customer support**.
 
-<div style="display: flex; gap: 1rem; align-items: stretch; justify-content: center;">
-  <div style="flex: 1; text-align: center;">
-    <img
-      src={withBase('/assets/img/CUSTOMGAMINGMICE/RVV2P_weight.jpeg')}
-      alt="Razer Viper V3 Pro side view"
-      style="width: 100%; height: 220px; object-fit: cover; border-radius: 6px;"
-    />
-  </div>
-
-  <div style="flex: 1; text-align: center;">
-    <img
-      src={withBase('/assets/img/CUSTOMGAMINGMICE/RVV3PL_weight.jpg')}
-      alt="Razer Viper V3 Pro exploded view"
-      style="width: 100%; height: 220px; object-fit: cover; border-radius: 6px;"
-    />
-  </div>
-
-  <div style="flex: 1; text-align: center;">
-    <img
-      src={withBase('/assets/img/CUSTOMGAMINGMICE/RVV3PT_weight.jpg')}
-      alt="Razer Viper V3 Pro printed mouse"
-      style="width: 100%; height: 220px; object-fit: cover; border-radius: 6px;"
-    />
-  </div>
-
-  <div style="flex: 1; text-align: center;">
-    <img
-      src={withBase('/assets/img/CUSTOMGAMINGMICE/RVV4P_weight.jpeg')}
-      alt="Razer Viper V3 Pro printed mouse"
-      style="width: 100%; height: 220px; object-fit: cover; border-radius: 6px;"
-    />
-  </div>
-</div>
-
-<div class="caption">
-  Resulting weights after the conversion kit for the Viper V2 Pro - Lion, Viper V3 Pro - Lion, Viper V3 Pro - Tiger and the Viper V4 Pro - Tiger variant.
-</div>
-
 <ExternalProjectCardGrid>
   <ExternalProjectCard
     title="Viper V2 Pro to Finalmouse ULX Lion conversion"
@@ -276,10 +204,56 @@ The project became a long-term exercise in **surface modelling, reverse engineer
   />
 </ExternalProjectCardGrid>
 
+## MINIMUM MODZ
+
+I started MINIMUM MODZ to turn my lightweight mouse conversions into a range of products. The first two designs under the brand are a rework of the Viper V3 Pro to ULX Medium and an all-new Viper V4 Pro to SLX Mini. Both reuse the donor mouse's electronics in a custom lightweight shell.
+
+I currently sell the printable designs through [MINIMUM MODZ on Cults3D](https://cults3d.com/en/users/MINIMUMMODZ/3d-models). I'm building a dedicated website and developing ready-to-install mod kits for people who want to skip printing the parts themselves. I also plan to rework the Viper V2 Pro to ULX Lion, the Viper V3 Pro to ULX Tiger and the Viper V4 Pro to ULX Tiger.
+
+<LoopingVideo
+  src="/assets/videos/CUSTOMGAMINGMICE/ulx-medium-preview.mp4"
+  poster="/assets/img/CUSTOMGAMINGMICE/minimum-modz/ulx-medium-render.webp"
+  label="Viper V3 Pro to ULX Medium product preview"
+/>
+
+### Viper V4 Pro to SLX Mini
+
+The SLX Mini is a new conversion built around the Viper V4 Pro electronics. Its compact shell is a separate design from my earlier Viper V4 Pro to ULX Tiger conversion.
+
+<LoopingVideo
+  src="/assets/videos/CUSTOMGAMINGMICE/slx-mini-promo.mp4"
+  poster="/assets/img/CUSTOMGAMINGMICE/minimum-modz/slx-mini-poster.webp"
+  label="MINIMUM MODZ Viper V4 Pro to SLX Mini promotional video"
+  soundToggle
+/>
+
+### Viper V3 Pro to ULX Medium
+
+The MINIMUM MODZ ULX Medium is a rework of my original Viper V3 Pro conversion. That design combined a single printed shell with the stock electronics and weighed about **36 grams** assembled, down from **54 grams**. The rework keeps the Viper V3 Pro electronics and the ULX Medium shape.
+
+<div class="my-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+  <Figure path="/assets/img/CUSTOMGAMINGMICE/minimum-modz/ulx-medium-render.webp" alt="Render of the white Viper V3 Pro to ULX Medium conversion" caption="ULX Medium render" />
+  <Figure path="/assets/img/CUSTOMGAMINGMICE/minimum-modz/ulx-medium-exploded.webp" alt="Exploded view of the ULX Medium shell and Viper V3 Pro electronics" caption="Shell and donor electronics" />
+</div>
+
 <ExternalProjectCardGrid>
   <ExternalProjectCard
-    title="Cults3D"
-    description="A collection of my custom 3D-printable designs and modification kits"
+    title="Viper V4 Pro to SLX Mini"
+    description="Download the MINIMUM MODZ SLX Mini conversion design"
+    img="/assets/img/CUSTOMGAMINGMICE/minimum-modz/slx-mini-poster.webp"
+    imgAlt="SLX Mini shell viewed from above"
+    href="https://cults3d.com/en/3d-model/gadget/minimum-modz-33g-razer-viper-v4-pro-to-starlightx-mini-weightreduction-mod"
+  />
+  <ExternalProjectCard
+    title="Viper V3 Pro to ULX Medium"
+    description="Download the MINIMUM MODZ ULX Medium conversion design"
+    img="/assets/img/CUSTOMGAMINGMICE/minimum-modz/ulx-medium-render.webp"
+    imgAlt="Render of the ULX Medium conversion"
+    href="https://cults3d.com/en/3d-model/gadget/razer-viper-v3-weight-reduction-mod-36g-finalmouse-ulx-lion-shape-conversion"
+  />
+  <ExternalProjectCard
+    title="MINIMUM MODZ on Cults3D"
+    description="Browse my downloadable 3D-printable mouse conversion designs"
     img="/assets/img/cults-seeklogo.svg"
     imgAlt="Preview of my Cults3D profile and 3D models"
     href="https://cults3d.com/en/users/MINIMUMMODZ/3d-models"

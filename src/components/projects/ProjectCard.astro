@@ -10,6 +10,7 @@ interface Props {
 const { project } = Astro.props;
 const href = project.data.redirect ?? project.data.url ?? `${site.base}/projects/${project.id}/`;
 const isExternal = !!project.data.redirect;
+const mediaStyle = `object-fit: ${project.data.img_fit ?? 'cover'}; padding: ${project.data.img_padding ?? '0'};`;
 ---
 
 <div class="col">
@@ -19,16 +20,30 @@ const isExternal = !!project.data.redirect;
     data-external={isExternal ? 'true' : undefined}
   >
     {
-      project.data.img && (
-        <img
-          src={withBase(project.data.img)}
-          alt={project.data.img_alt ?? project.data.title}
-          loading="lazy"
-          width="400"
-          height="200"
+      project.data.card_video ? (
+        <video
+          src={withBase(project.data.card_video)}
+          poster={project.data.img ? withBase(project.data.img) : undefined}
+          aria-label={project.data.img_alt ?? project.data.title}
+          autoplay
+          muted
+          loop
+          playsinline
           class="card-img-top"
-          style={`object-fit: ${project.data.img_fit ?? 'cover'}; padding: ${project.data.img_padding ?? '0'};`}
+          style={mediaStyle}
         />
+      ) : (
+        project.data.img && (
+          <img
+            src={withBase(project.data.img)}
+            alt={project.data.img_alt ?? project.data.title}
+            loading="lazy"
+            width="400"
+            height="200"
+            class="card-img-top"
+            style={mediaStyle}
+          />
+        )
       )
     }
 

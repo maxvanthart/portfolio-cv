@@ -1,6 +1,5 @@
 # Max van 't Hart's CV
 
-- Phone: +31 6 83915226
 - Email: [maxvanthart@gmail.com](mailto:maxvanthart@gmail.com)
 - Location: Maarssen, Utrecht, Netherlands
 
