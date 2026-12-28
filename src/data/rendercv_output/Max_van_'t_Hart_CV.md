@@ -2,64 +2,85 @@
 
 - Email: [maxvanthart@gmail.com](mailto:maxvanthart@gmail.com)
 - Location: Maarssen, Utrecht, Netherlands
+- Website: [maxvanthart.com](https://maxvanthart.com/)
+
+
+# Summary
+Mechanical engineering MSc student at TU Delft focused on mechatronic systems, mechanical design and hands-on prototyping. Experience developing and integrating robotic platforms, drivetrains and electronics in multidisciplinary teams.
 
 # Education
-
 ## **TU Delft**, High-Tech Engineering
 
 **MSc**
 
+
 Delft, Netherlands
 
-2022 – present
+
+2026 – present
+
+- Coursework focused on mechatronic system design
+
+
 
 ## **TU Delft**, Mechanical Engineering
 
 **BSc**
 
+
 Delft, Netherlands
+
 
 2022 – 2026
 
 - Completed a Robotics minor, including the design and development of the "Mason" autonomous jointing robot
 
-- Completed my graduation project at the Cognitive Robotics department, developing a lab-cleanup robot based on the MIRTE Master Platform
+- Completed a graduation project in Cognitive Robotics on an autonomous lab-cleanup robot based on MIRTE Master
+
+
 
 ## **TU Delft**, Applied Physics
 
 **BSc**
 
+
 Delft, Netherlands
+
 
 2021 – 2022
 
 - Started in Applied Physics before switching to Mechanical Engineering
 
+
+
 ## **RSG Broklede**, Nature & Technology
 
 **VWO**
 
+
 Breukelen, Netherlands
+
 
 2015 – 2021
 
-- N&T subject package with Economics and Nature, Life and Technology (NLT)
 
-- Completed my VWO graduation project by designing and building a functional railgun
 
 # Experience
-
 ## **RoBoHouse**, Lead Mechanical Engineer
 
 Delft, Netherlands
 
 June 2025 – Dec 2025
 
+
+
 7 months
 
-- Led the mechanical engineering work within the multidisciplinary in-house SUSAG project
+- Led the mechanical design and integration of SLIP, a custom unmanned ground vehicle developed with SUSAG
 
-- Designed, developed, and manufactured a fully functional unmanned ground vehicle (UGV)
+- Owned the vehicle layout, drivetrain integration and packaging, and assembled and integrated the onboard electrical system
+
+
 
 ## **Picnic**, Delivery Driver
 
@@ -67,11 +88,13 @@ Utrecht, Netherlands
 
 Feb 2021 – Aug 2023
 
+
+
 2 years 7 months
 
-- Delivered groceries in and around Utrecht
+- Delivered groceries and assisted customers in the Utrecht area
 
-- Gained extensive driving and customer-service experience
+
 
 ## **Notary Office**, Employee
 
@@ -79,9 +102,13 @@ Maarssen, Netherlands
 
 May 2022 – Aug 2022
 
+
+
 4 months
 
 - Assisted with the processing of sensitive information
+
+
 
 ## **Albert Heijn**, Store Employee
 
@@ -89,106 +116,96 @@ Maarssen, Netherlands
 
 Dec 2018 – present
 
-7 years 9 months
 
-- Worked for several years in the fruit and vegetable department
 
-- Regularly assisted customers with questions and product requests
+8 years 1 month
+
+- Worked in the produce department and assisted customers
+
+
 
 # Projects
+## **[Custom High-Performance E-Bikes](https://maxvanthart.com/projects/custom-high-performance-e-bikes/)**
 
-## **Custom High-Performance E-Bikes**
+2022 – present
 
-2021 – present
+- Integrated a differential ABI encoder into a direct-drive hub motor using scan-based mounts and a custom KiCad receiver PCB
 
-- Designed and built custom e-bikes for myself and family members
+- Validated encoder tracking at 220 A phase current during a loaded launch test on the VESC-based drivetrain
 
-- Developed skills in soldering, CAD, programming, 3D printing, and bicycle mechanics
 
-- Progressed from simple off-the-shelf electronics to systems based on the open-source VESC platform
 
-## **Mason**
-
-2024 – 2025
-
-- Developed a robotic system for SMB Geveltechniek with a team of six students during a Robotics minor
-
-- Robot was designed to scan brick walls using a stereo camera, apply jointing material, and clean the wall afterwards
-
-- Responsible for designing and producing most of the robot's movement systems
-
-## **GreenRocket**
-
-2025 – 2025
-
-- Built a seed-planting robot with four other students for the Boskalis Hackathon hosted by the TU Delft Robotics Student Association
-
-- The project won the hackathon
-
-## **PijpMasterPro6000**
-
-2025 – 2025
-
-- Designed and built a pipe-navigating robot with four other students for the Underground Robotics Hackathon hosted by the TU Delft Robotics Student Association
-
-- The team placed second in the hackathon
-
-## **Custom Lightweight Gaming Mice**
+## **[MINIMUM MODZ](https://maxvanthart.com/projects/custom-lightweight-gaming-mice/)**
 
 2024 – present
 
-- Designed custom modification kits that convert existing gaming mice into lightweight high-performance designs
+- Developed lightweight mouse conversions through 3D scanning, surface modelling and iterative prototype testing
 
-- Started as a personal project and developed into selling modification kits online
+- Sell downloadable designs for the Viper V3 Pro to ULX Medium and Viper V4 Pro to SLX Mini, with physical mod kits in development
 
-## **Custom Car Audio System**
 
-2025 – 2025
 
-- Built a custom sound system for a car together with my brother
+## **[SLIP](https://maxvanthart.com/projects/slip/)**
 
-- Reverse engineered existing components and designed custom parts to install larger speakers in the original locations
+2025 – 2026
 
-## **Railgun**
+- Developed a heavy-duty mobile robotics platform with wheel-integrated gearboxes and packaging for its sensors, compute and power systems
 
-2021 – 2021
 
-- Built a functioning railgun with another student as a VWO final project
 
-- Used an approximately 450 V high-voltage capacitor bank and electromagnetic acceleration
+## **[MIRTE Master Lab Cleanup Robot](https://maxvanthart.com/projects/laboratory-cleanup-robot/)**
 
-- Designed and programmed supporting electronics using Arduino and later ESP32 hardware
+*2026*
+
+- Co-developed a ROS 2-based robot for autonomous navigation, object detection, pickup and waste sorting as a TU Delft graduation project
+
+
+
+## **[Mason](https://maxvanthart.com/projects/mason/)**
+
+2024 – 2025
+
+- Designed and built the gantry and movement systems for an autonomous brick-wall jointing robot
+
+- Integrated the BLDC drivetrain, encoders and VESC controllers with the electrical engineer
+
+
 
 # Awards
-
 ## **Boskalis Hackathon Winner**
 
-Jan 2025
+*2025*
 
 - Built the winning GreenRocket seed-planting robot with a team of students
 
+
+
 ## **Certified SOLIDWORKS Professional (CSWP)**
 
-Jan 2024
+*2024*
+
+
 
 ## **Green Award**
 
-Jan 2023
+*2023*
 
 - Awarded for incorporating topology optimization into the team's first-year engineering project
 
+
+
 # Skills
+**CAD:** SOLIDWORKS, Certified SOLIDWORKS Professional (CSWP), Onshape
 
-**CAD:** SOLIDWORKS, Certified SOLIDWORKS Professional (CSWP)
+**Mechanical Design & Assembly:** Mechanical system design, drivetrain integration, prototyping and hands-on assembly
 
-**Prototyping:** 3D printing, soldering, mechanical assembly
+**Prototyping & Manufacturing:** 3D printing, 3D scanning, reverse engineering and soldering
 
-**Programming:** Python
+**Programming:** Python, hands-on experience programming Arduino and ESP32 microcontrollers
 
-**Engineering:** Mechanical design, electronics, rapid prototyping
+**Electronics:** KiCad, PCB design, battery systems, high-power BLDC motor systems
 
 # Interests
-
 **Engineering:** Robotics, mechanical design, electronics, 3D printing
 
 **Automotive:** Cars, bicycles, vehicle technology

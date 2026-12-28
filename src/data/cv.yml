@@ -5,8 +5,9 @@ cv:
   name: Max van 't Hart
   location: Maarssen, Utrecht, Netherlands
   email: maxvanthart@gmail.com
+  website: https://maxvanthart.com
 
-  summary: Mechanical engineering student with a strong interest in robotics, mechanical design, CAD, prototyping, electronics, and 3D printing and scanning. Experienced in developing both personal engineering projects and multidisciplinary robotic systems.
+  summary: Mechanical engineering MSc student at TU Delft focused on mechatronic systems, mechanical design and hands-on prototyping. Experience developing and integrating robotic platforms, drivetrains and electronics in multidisciplinary teams.
   sections:
     education:
       - institution: TU Delft
@@ -16,8 +17,7 @@ cv:
         end_date: present
         location: Delft, Netherlands
         highlights:
-          - Currently in the 1st year of the High-Tech Engineering master.
-          - Courses are selected with a focus on Mechatronics System Design
+          - Coursework focused on mechatronic system design
 
       - institution: TU Delft
         area: Mechanical Engineering
@@ -27,7 +27,7 @@ cv:
         location: Delft, Netherlands
         highlights:
           - Completed a Robotics minor, including the design and development of the "Mason" autonomous jointing robot
-          - Completed my graduation project at the Cognitive Robotics department, developing a lab-cleanup robot based on the MIRTE Master Platform
+          - Completed a graduation project in Cognitive Robotics on an autonomous lab-cleanup robot based on MIRTE Master
       - institution: TU Delft
         area: Applied Physics
         degree: BSc
@@ -43,9 +43,6 @@ cv:
         start_date: 2015
         end_date: 2021
         location: Breukelen, Netherlands
-        highlights:
-          - N&T subject package with Economics and Nature, Life and Technology (NLT)
-          - Completed my VWO graduation project by designing and building a functional railgun
 
     experience:
       - company: RoBoHouse
@@ -54,8 +51,8 @@ cv:
         start_date: 2025-06
         end_date: 2025-12
         highlights:
-          - Led the mechanical engineering work within the multidisciplinary in-house SUSAG project
-          - Designed, developed, and manufactured a fully functional unmanned ground vehicle (UGV)
+          - Led the mechanical design and integration of SLIP, a custom unmanned ground vehicle developed with SUSAG
+          - Owned the vehicle layout, drivetrain integration and packaging, and assembled and integrated the onboard electrical system
 
       - company: Picnic
         position: Delivery Driver
@@ -63,8 +60,7 @@ cv:
         start_date: 2021-02
         end_date: 2023-08
         highlights:
-          - Delivered groceries in and around Utrecht
-          - Gained extensive driving and customer-service experience
+          - Delivered groceries and assisted customers in the Utrecht area
 
       - company: Notary Office
         position: Employee
@@ -80,39 +76,45 @@ cv:
         start_date: 2018-12
         end_date: present
         highlights:
-          - Worked for several years in the fruit and vegetable department
-          - Regularly assisted customers with questions and product requests
+          - Worked in the produce department and assisted customers
 
     projects:
       - name: Custom High-Performance E-Bikes
-        start_date: 2021
+        url: https://maxvanthart.com/projects/custom-high-performance-e-bikes/
+        start_date: 2022
         end_date: present
         highlights:
-          - Designed and built custom e-bikes for myself and family members
-          - Developed skills in soldering, CAD, programming, 3D printing, 3D scanning, and bicycle mechanics
-          - Progressed from simple off-the-shelf electronics to systems based on the open-source VESC platform
+          - Integrated a differential ABI encoder into a direct-drive hub motor using scan-based mounts and a custom KiCad receiver PCB
+          - Validated encoder tracking at 220 A phase current during a loaded launch test on the VESC-based drivetrain
 
-      - name: Custom Lightweight Gaming Mice
-        start_date: 2025
-        end_date: 2025
+      - name: MINIMUM MODZ
+        url: https://maxvanthart.com/projects/custom-lightweight-gaming-mice/
+        start_date: 2024
+        end_date: present
         highlights:
-          - Reverse engineered existing mouse shapes using 3D scans and CAD
-          - Designed, developed, tested and iterated my own designs in-house
+          - Developed lightweight mouse conversions through 3D scanning, surface modelling and iterative prototype testing
+          - Sell downloadable designs for the Viper V3 Pro to ULX Medium and Viper V4 Pro to SLX Mini, with physical mod kits in development
 
       - name: SLIP
+        url: https://maxvanthart.com/projects/slip/
         start_date: 2025
         end_date: 2026
         highlights:
-          - A multidisciplinary project where a fully custom, high power unmanned ground vehicle meant for heavy loads and harsh terrain was designed, developed and produced
-          - Developed at RoBoHouse Delft in collaboration with SUSAG
+          - Developed a heavy-duty mobile robotics platform with wheel-integrated gearboxes and packaging for its sensors, compute and power systems
+
+      - name: MIRTE Master Lab Cleanup Robot
+        url: https://maxvanthart.com/projects/laboratory-cleanup-robot/
+        date: '2026'
+        highlights:
+          - Co-developed a ROS 2-based robot for autonomous navigation, object detection, pickup and waste sorting as a TU Delft graduation project
 
       - name: Mason
+        url: https://maxvanthart.com/projects/mason/
         start_date: 2024
         end_date: 2025
         highlights:
-          - Developed a robotic system for SMB Geveltechniek with a team of six students during a Robotics minor
-          - Robot was designed to scan brick walls using a stereo camera, apply jointing material, and clean the wall afterwards
-          - Responsible for designing and producing most of the robot's movement systems
+          - Designed and built the gantry and movement systems for an autonomous brick-wall jointing robot
+          - Integrated the BLDC drivetrain, encoders and VESC controllers with the electrical engineer
 
     awards:
       - name: Boskalis Hackathon Winner
@@ -135,11 +137,14 @@ cv:
       - label: CAD
         details: SOLIDWORKS, Certified SOLIDWORKS Professional (CSWP), Onshape
 
+      - label: Mechanical Design & Assembly
+        details: Mechanical system design, drivetrain integration, prototyping and hands-on assembly
+
       - label: Prototyping & Manufacturing
-        details: 3D printing, 3D scanning, reverse engineering, soldering, mechanical assembly
+        details: 3D printing, 3D scanning, reverse engineering and soldering
 
       - label: Programming
-        details: Python, LispBM for VESC
+        details: Python, hands-on experience programming Arduino and ESP32 microcontrollers
 
       - label: Electronics
         details: KiCad, PCB design, battery systems, high-power BLDC motor systems

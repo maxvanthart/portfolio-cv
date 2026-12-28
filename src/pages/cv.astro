@@ -188,7 +188,7 @@ if (format === 'rendercv' && rc) {
                       <CVEntry
                         title={e.name ?? ''}
                         location={e.location}
-                        dates={formatDateRange(e.start_date, e.end_date)}
+                        dates={e.date ? formatCVDate(e.date) : formatDateRange(e.start_date, e.end_date)}
                         highlights={e.highlights}
                         url={e.url}
                       />

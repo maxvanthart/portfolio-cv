@@ -65,6 +65,7 @@ const { src, poster, label, soundToggle = false } = Astro.props;
       const button = player.querySelector<HTMLButtonElement>('[data-video-sound]');
       if (!button) return;
 
+      video.volume = 0.3;
       button.onclick = () => {
         video.muted = !video.muted;
         button.textContent = video.muted ? 'Unmute trailer' : 'Mute trailer';
